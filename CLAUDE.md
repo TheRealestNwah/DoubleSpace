@@ -14,6 +14,29 @@ A Windows tray app (C# / .NET 8, WinForms) that brings macOS typing behavior to 
 - Tray icon: Enable/Disable, Start with Windows (on by default), Quit, and a way to open the lists.
 - Parity with macOS is confirmed by phrases the maintainer types on a Mac (`docs/mac-parity.md`).
 
+## Build, test, lint
+
+```bash
+dotnet restore
+dotnet build -c Release
+dotnet test -c Release
+dotnet run --project src/DoubleSpace
+```
+
+CI (`windows-latest`, .NET 8.0.x, job `build`) runs restore, build and test on every PR. There is no separate lint step.
+
+## Layout
+
+- `src/DoubleSpace/` — `Engine.cs` (all typing rules, no Windows code), `KeyboardMonitor.cs` (hooks), `FieldInspector.cs` (UI Automation), `Native.cs` (Win32), `Lists.cs` (editable lists and their defaults), `Program.cs` (tray).
+- `tests/DoubleSpace.Tests/` — unit tests for the rules and lists.
+
+## Gotchas
+
+- On the maintainer's machine `dotnet` on PATH is an x86 stub with no SDK: use `C:\Program Files\dotnet\dotnet.exe`.
+- New typing rules go in `Engine.cs` with a test. Hooks and field detection have no automated test: run the app and type in Notepad and a password box.
+- Never call UI Automation inside the keyboard hook: it can stall all typing.
+- Running the app for the first time (no `%AppData%\DoubleSpace`) registers it to start with Windows.
+
 ## Agent skills
 
 ### Issue tracker
