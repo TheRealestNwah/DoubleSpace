@@ -6,7 +6,40 @@ A Windows tray app that brings the macOS typing experience to your physical keyb
 > Claude, an AI model from Anthropic, directed and tested by the maintainer.
 > See [AI disclosure](#ai-disclosure).
 
-In development.
+In development: there is no release to download yet.
+
+## What it does
+
+- Two quick spaces after a word become a period and a space.
+- Capitalizes after `.` `!` `?`, after Enter and at the start of an empty text box.
+- Turns a lone "i" into "I".
+- Adds missing apostrophes (`dont` becomes `don't`). Words that are real without one, such as `its` and `well`, are left alone.
+- Backspace right after an apostrophe fix restores your spelling. A capital you delete and retype in lowercase stays lowercase.
+
+It stays off in terminals and code editors, and in password, email and web address boxes it can recognize.
+
+The tray icon lets you turn it off, toggle "Start with Windows" (on by default) and edit both lists, stored in `%AppData%\DoubleSpace`. Edits apply when you next switch windows.
+
+## Privacy
+
+To do this, DoubleSpace watches your keystrokes and reads the focused text box. It keeps only what you typed since the cursor last moved, in memory. Nothing is saved or sent anywhere.
+
+## Limits
+
+- Recognizing password and email boxes depends on the app labelling them, so it is not guaranteed.
+- It does nothing in programs running as administrator.
+- It works with a physical keyboard. Input methods (for example for Chinese or Japanese) are not supported.
+
+## Build from source
+
+Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+```
+dotnet test -c Release
+dotnet run --project src/DoubleSpace
+```
+
+`.\packaging\install.ps1` installs it for the current user, `.\packaging\uninstall.ps1` removes it.
 
 ## AI disclosure
 
