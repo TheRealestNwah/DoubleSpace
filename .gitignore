@@ -1,0 +1,7 @@
+bin/
+obj/
+*.user
+.vs/
+
+# Private agent notes (CLAUDE.md is shared)
+CLAUDE.local.md
