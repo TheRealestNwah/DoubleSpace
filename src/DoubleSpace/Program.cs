@@ -29,10 +29,9 @@ internal static class Program
         menu.Items.Add("Edit contractions", null, (_, _) => Open(Lists.ContractionsFile));
         menu.Items.Add("Quit", null, (_, _) => Application.Exit());
 
-        // shortcut: stock Windows icon, add our own before the first release.
         using var tray = new NotifyIcon
         {
-            Icon = SystemIcons.Application,
+            Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!),
             Text = "DoubleSpace",
             ContextMenuStrip = menu,
             Visible = true,

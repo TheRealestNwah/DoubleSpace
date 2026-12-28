@@ -25,6 +25,8 @@ dotnet run --project src/DoubleSpace
 
 CI (`windows-latest`, .NET 8.0.x, job `build`) runs restore, build and test on every PR. There is no separate lint step.
 
+The same job builds the installer (`packaging/installer.iss`, Inno Setup), installs and uninstalls it on the runner, and uploads it. Pushing a `vX.Y.Z` tag that matches `<Version>` in the csproj publishes it as a GitHub Release. Only tag with the maintainer's permission.
+
 ## Layout
 
 - `src/DoubleSpace/` — `Engine.cs` (all typing rules, no Windows code), `KeyboardMonitor.cs` (hooks), `FieldInspector.cs` (UI Automation), `Native.cs` (Win32), `Lists.cs` (editable lists and their defaults), `Program.cs` (tray).

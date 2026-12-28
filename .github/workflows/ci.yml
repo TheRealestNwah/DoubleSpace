@@ -5,6 +5,7 @@ on:
     branches: [main]
   push:
     branches: [main]
+    tags: ['v*']
 
 jobs:
   build:
@@ -17,3 +18,46 @@ jobs:
       - run: dotnet restore
       - run: dotnet build --no-restore -c Release
       - run: dotnet test --no-build -c Release
+      - name: Build installer
+        run: |
+          $version = ([xml](Get-Content src/DoubleSpace/DoubleSpace.csproj)).Project.PropertyGroup.Version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") { throw "tag does not match version $version" }
+          dotnet publish src/DoubleSpace -p:PublishProfile=win-x64 -c Release
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DVersion=$version" packaging\installer.iss
+      - name: Install and uninstall the installer
+        run: |
+          $exe = "$env:LOCALAPPDATA\Programs\DoubleSpace\DoubleSpace.exe"
+          Start-Process packaging\output\DoubleSpace-Setup.exe '/VERYSILENT /SUPPRESSMSGBOXES' -Wait
+          if (-not (Test-Path $exe)) { throw 'not installed' }
+          $app = Start-Process $exe -PassThru
+          Start-Sleep 5
+          if ($app.HasExited) { throw 'app exited on start' }
+          Stop-Process $app -Force
+          $app.WaitForExit()
+          Start-Process "$env:LOCALAPPDATA\Programs\DoubleSpace\unins000.exe" '/VERYSILENT /SUPPRESSMSGBOXES' -Wait
+          Start-Sleep 5
+          if (Test-Path $exe) { throw 'not uninstalled' }
+          if (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -Name DoubleSpace -ErrorAction SilentlyContinue) { throw 'startup entry left behind' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: packaging/output/DoubleSpace-Setup.exe
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create $env:GITHUB_REF_NAME DoubleSpace-Setup.exe --repo $env:GITHUB_REPOSITORY --verify-tag
+          --title "DoubleSpace $env:GITHUB_REF_NAME"
+          --notes "Download DoubleSpace-Setup.exe and run it. No admin rights needed. It is not code-signed, so if Windows shows 'Windows protected your PC', click More info, then Run anyway. Code editors (including Notepad++) and terminals are excluded by default; change that from the tray icon under Edit excluded apps."

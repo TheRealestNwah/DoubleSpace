@@ -6,7 +6,9 @@ A Windows tray app that brings the macOS typing experience to your physical keyb
 > Claude, an AI model from Anthropic, directed and tested by the maintainer.
 > See [AI disclosure](#ai-disclosure).
 
-In development: there is no release to download yet.
+## Install
+
+Download `DoubleSpace-Setup.exe` from the [latest release](https://github.com/TheRealestNwah/DoubleSpace/releases/latest) and run it. No admin rights or .NET install needed. It is not code-signed, so if Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. Uninstall it from Windows Settings, under Apps.
 
 ## What it does
 
@@ -16,7 +18,7 @@ In development: there is no release to download yet.
 - Adds missing apostrophes (`dont` becomes `don't`). Words that are real without one, such as `its` and `well`, are left alone.
 - Backspace right after an apostrophe fix restores your spelling. A capital you delete and retype in lowercase stays lowercase.
 
-It stays off in terminals and code editors, and in password, email and web address boxes it can recognize.
+It stays off in terminals and code editors (including Notepad++), and in password, email and web address boxes it can recognize.
 
 The tray icon lets you turn it off, toggle "Start with Windows" (on by default) and edit both lists, stored in `%AppData%\DoubleSpace`. Edits apply when you next switch windows.
 
