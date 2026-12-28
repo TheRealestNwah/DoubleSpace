@@ -18,7 +18,7 @@ Download `DoubleSpace-Setup.exe` from the [latest release](https://github.com/Th
 - Adds missing apostrophes (`dont` becomes `don't`). Words that are real without one, such as `its` and `well`, are left alone.
 - Backspace right after an apostrophe fix restores your spelling. A capital you delete and retype in lowercase stays lowercase.
 
-It stays off in terminals and code editors (including Notepad++), and in password, email and web address boxes it can recognize.
+It stays off in terminals and code editors, and in password, email and web address boxes it can recognize.
 
 The tray icon lets you turn it off, toggle "Start with Windows" (on by default) and edit both lists, stored in `%AppData%\DoubleSpace`. Edits apply when you next switch windows.
 

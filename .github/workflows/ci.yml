@@ -60,4 +60,4 @@ jobs:
         run: >
           gh release create $env:GITHUB_REF_NAME DoubleSpace-Setup.exe --repo $env:GITHUB_REPOSITORY --verify-tag
           --title "DoubleSpace $env:GITHUB_REF_NAME"
-          --notes "Download DoubleSpace-Setup.exe and run it. No admin rights needed. It is not code-signed, so if Windows shows 'Windows protected your PC', click More info, then Run anyway. Code editors (including Notepad++) and terminals are excluded by default; change that from the tray icon under Edit excluded apps."
+          --notes "Download DoubleSpace-Setup.exe and run it. No admin rights needed. It is not code-signed, so if Windows shows 'Windows protected your PC', click More info, then Run anyway. Code editors and terminals are excluded by default; change that from the tray icon under Edit excluded apps."

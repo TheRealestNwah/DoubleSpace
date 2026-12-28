@@ -32,7 +32,6 @@ internal static class Lists
         clion64
         studio64
         sublime_text
-        notepad++
         nvim-qt
         gvim
         """;
